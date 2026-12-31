@@ -915,6 +915,91 @@ body.mourning-mode .cm-role { color: #D4C39B; }
 }
 
 
+/* ============================================================================
+   DEDICATED LIBRARY, BOOKS & FAMILY MEMORY PAGE
+   ============================================================================ */
+.lib-tabs {
+  display: inline-flex; gap: 6px; background: var(--bg-alabaster);
+  border: 1px solid var(--gold-hairline); border-radius: 999px; padding: 4px; margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.lib-tab {
+  border: none; background: transparent; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 800;
+  color: var(--ink-2); padding: 9px 18px; border-radius: 999px; cursor: pointer; transition: all 0.28s var(--spring);
+}
+.lib-tab.active { background: var(--emerald); color: #fff; box-shadow: 0 6px 16px -6px rgba(11,61,46,0.35); }
+
+.books-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.book-card {
+  background: #FFFFFF; border: 1px solid var(--gold-hairline); border-radius: 20px;
+  padding: 15px; display: flex; gap: 14px; align-items: stretch; cursor: pointer;
+  transition: all 0.32s var(--spring); box-shadow: var(--shadow-soft);
+}
+.book-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: var(--shadow-gold); }
+.book-cover {
+  width: 92px; min-height: 132px; flex-shrink: 0; border-radius: 12px 4px 4px 12px;
+  padding: 10px 8px; display: flex; flex-direction: column; justify-content: space-between;
+  border: 1.5px solid var(--gold-bright); border-right: 6px solid var(--gold);
+  background: linear-gradient(155deg, #1C1917 0%, #2B241B 100%); color: #F6E5B3;
+  position: relative; overflow: hidden; text-align: center;
+}
+.book-cover.emerald-cover {
+  background: linear-gradient(155deg, #0B3D2E 0%, #145240 100%);
+  border-right-color: var(--gold-bright);
+}
+.book-cover.ivory-cover {
+  background: linear-gradient(155deg, #FAF6EC 0%, #EFE6D1 100%);
+  color: var(--ink); border-right-color: var(--emerald);
+}
+.book-cover-type { font-family: 'Cairo', sans-serif; font-size: 9px; font-weight: 800; opacity: 0.85; }
+.book-cover-title { font-family: 'Cairo', sans-serif; font-size: 11px; font-weight: 800; line-height: 1.35; }
+.book-cover-year { font-size: 9.5px; opacity: 0.78; }
+.book-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+.book-info h4 { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.book-author { font-family: 'Cairo', sans-serif; font-size: 12px; font-weight: 700; color: var(--gold); }
+.book-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.book-meta-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed var(--gold-hairline); font-size: 11px; color: var(--ink-muted); }
+
+.memory-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.memory-card {
+  background: #FFFFFF; border: 1px solid var(--gold-hairline); border-radius: 20px;
+  overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+  transition: all 0.32s var(--spring); box-shadow: var(--shadow-soft);
+}
+.memory-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: var(--shadow-gold); }
+.memory-thumb {
+  position: relative; height: 150px; background: var(--bg-warm); overflow: hidden;
+  border-bottom: 1px solid var(--gold-hairline);
+}
+.memory-thumb img { width: 100%; height: 100%; object-fit: cover; filter: sepia(22%) contrast(1.02); transition: transform 0.55s var(--spring); }
+.memory-card:hover .memory-thumb img { transform: scale(1.06); }
+.memory-year-badge {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(28,25,23,0.86); color: #F6E5B3; border: 1px solid var(--gold-bright);
+  font-family: 'Cairo', sans-serif; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+}
+.memory-body { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.memory-body h4 { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+.memory-body p { font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.memory-source { font-size: 11px; color: var(--ink-muted); padding-top: 8px; border-top: 1px dashed var(--gold-hairline); display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+
+@media (max-width: 639px) {
+  .book-card { flex-direction: column; align-items: center; text-align: center; }
+  .book-cover { width: 110px; min-height: 140px; }
+  .book-meta-foot { justify-content: center; }
+}
+@media (min-width: 768px) {
+  .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .memory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+body.mourning-mode .book-card,
+body.mourning-mode .memory-card { background: #1A1A19 !important; border-color: #322F28 !important; }
+body.mourning-mode .memory-thumb img { filter: grayscale(90%); }
+
+
 /* Demo Preview Notice Banner */
 .demo-preview-bar {
   background: linear-gradient(90deg, #1C1917 0%, #2B241A 50%, #1C1917 100%);
@@ -1038,6 +1123,7 @@ body.previewing-device > .main-wrap,
 body.previewing-device > .mobile-dock {
   display: none !important;
 }
+
 
 
 /* ============================================================================

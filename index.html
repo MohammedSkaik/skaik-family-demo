@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
   <div class="demo-preview-bar" role="status">
@@ -52,7 +52,8 @@
         <button id="dnav-home" class="active" onclick="switchView('home')">الرئيسية</button>
         <button id="dnav-council" onclick="switchView('council')">مجالس العائلة</button>
         <button id="dnav-tree" class="tree-tab" onclick="switchView('tree')">شجرة الزيتون</button>
-        <button id="dnav-archive" onclick="switchView('archive')">المناسبات والأرشيف</button>
+        <button id="dnav-archive" onclick="switchView('archive')">المناسبات</button>
+        <button id="dnav-library" onclick="openLibraryView('books')">المكتبة والذاكرة</button>
         <button id="dnav-directory" onclick="switchView('directory')">دليل العائلة</button>
       </nav>
 
@@ -274,25 +275,28 @@
         <div class="sec-head">
           <div>
             <h2>المكتبة وذاكرة العائلة (بدرجات التوثيق)</h2>
-            <p>نُميّز بدقة بين الوثائق المثبتة والروايات المنقولة وما لا يزال قيد التحقق</p>
+            <p>اضغط على أي كتاب أو وثيقة لاستعراض التفاصيل والمصدر ودرجة التوثيق، أو افتح المكتبة الكاملة</p>
           </div>
-          <button class="sec-link" onclick="openSectionMoreModal('library')">المزيد ←</button>
+          <button class="sec-link" onclick="openLibraryView('books')">المزيد — المكتبة والذاكرة ←</button>
         </div>
         <div class="docs-grid">
-          <div class="doc-card">
-            <span class="tag tag-emerald">✓ موثّق بوثيقة رسمية</span>
-            <h4>سجل جذور عائلة سكيك والوثائق العثمانية</h4>
+          <div class="doc-card" style="cursor:pointer;" onclick="openMemoryModal('mem-1')">
+            <span class="tag tag-emerald">✓ موثّق بوثيقة رسمية • 1928</span>
+            <h4>سجل الأراضي والعقود القديمة لجذور عائلة سكيك</h4>
             <p style="font-size:12.5px; color:var(--ink-2);">مجموعة سجلات ومخطوطات تاريخية محفوظة مع ذكر المصدر والتاريخ وموافقة أصحابها.</p>
+            <span style="font-family:'Cairo'; font-size:11.5px; font-weight:800; color:var(--gold); margin-top:4px;">عرض الوثيقة والتفاصيل ←</span>
           </div>
-          <div class="doc-card">
-            <span class="tag tag-gold">مكتبة الكتب والمؤلفات</span>
-            <h4>دراسات في القانون الدولي — أ.د. مازن خليل</h4>
+          <div class="doc-card" style="cursor:pointer;" onclick="openBookModal('book-1')">
+            <span class="tag tag-gold">مكتبة الكتب والمؤلفات • 2024</span>
+            <h4>دراسات معاصرة في القانون الدولي — أ.د. مازن خليل</h4>
             <p style="font-size:12.5px; color:var(--ink-2);">كتاب منشور بإذن المؤلف ضمن مكتبة أبناء العائلة الرقمية مع نبذة وتصنيف وسنة النشر.</p>
+            <span style="font-family:'Cairo'; font-size:11.5px; font-weight:800; color:var(--gold); margin-top:4px;">بطاقة الكتاب والقراءة ←</span>
           </div>
-          <div class="doc-card">
-            <span class="tag tag-amber">رواية تاريخية منقولة • قيد التحقق</span>
-            <h4>مراحل انتقال العائلة وانتشارها في المهجر</h4>
+          <div class="doc-card" style="cursor:pointer;" onclick="openMemoryModal('mem-3')">
+            <span class="tag tag-amber">رواية منقولة • 1948 – 1967</span>
+            <h4>مراحل انتقال أبناء العائلة وانتشارها في المهجر</h4>
             <p style="font-size:12.5px; color:var(--ink-2);">توثيق شفهي من كبار السن يجري تدقيقه ومطابقته مع السجلات التاريخية لضمان المصداقية.</p>
+            <span style="font-family:'Cairo'; font-size:11.5px; font-weight:800; color:var(--gold); margin-top:4px;">اقرأ القصة والمصدر ←</span>
           </div>
         </div>
       </section>
@@ -436,6 +440,65 @@
       </div>
 
       <div id="archiveList"></div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3.5: DEDICATED DIGITAL LIBRARY, BOOKS & FAMILY MEMORY PAGE
+         ====================================================================== -->
+    <section id="view-library" class="view-panel">
+      <div class="sec-head">
+        <div>
+          <h2>المكتبة الرقمية وذاكرة العائلة</h2>
+          <p>إنتاج أبناء العائلة العلمي والثقافي والأدبي، وأرشيف الصور والوثائق والذكريات التاريخية</p>
+        </div>
+        <button class="btn-gold" onclick="openContributeModal('doc')">+ أضف كتاباً أو وثيقة</button>
+      </div>
+
+      <div class="lib-tabs">
+        <button id="libtab-books" class="lib-tab active" onclick="switchLibTab('books')">المكتبة والكتب والمؤلفات (5)</button>
+        <button id="libtab-memory" class="lib-tab" onclick="switchLibTab('memory')">ذاكرة العائلة والوثائق التاريخية (6)</button>
+      </div>
+
+      <!-- TAB 1: BOOKS & PUBLICATIONS -->
+      <div id="libPanelBooks">
+        <div class="privacy-banner" style="margin-bottom:14px;">
+          <span>ضوابط النشر: لا يُتاح رابط القراءة أو التحميل إلا عند امتلاك حق النشر أو الحصول على إذن صريح من المؤلف والناشر.</span>
+          <span class="tag tag-emerald">حقوق محفوظة</span>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <input id="bookSearch" class="dir-input" type="text" placeholder="ابحث بعنوان الكتاب أو اسم المؤلف أو الموضوع..." oninput="renderLibraryBooks()" />
+        </div>
+
+        <div class="filter-strip" id="bookFilterStrip">
+          <button class="filter-pill active" onclick="setBookType('all', this)">الكل</button>
+          <button class="filter-pill" onclick="setBookType('books', this)">الكتب والمؤلفات</button>
+          <button class="filter-pill" onclick="setBookType('theses', this)">الرسائل الجامعية</button>
+          <button class="filter-pill" onclick="setBookType('research', this)">الأبحاث العلمية</button>
+          <button class="filter-pill" onclick="setBookType('poetry', this)">الدواوين الشعرية</button>
+          <button class="filter-pill" onclick="setBookType('lectures', this)">المحاضرات والتسجيلات</button>
+        </div>
+
+        <div id="booksGrid" class="books-grid"></div>
+      </div>
+
+      <!-- TAB 2: FAMILY MEMORY & HISTORICAL ARCHIVE -->
+      <div id="libPanelMemory" style="display:none;">
+        <div class="privacy-banner" style="margin-bottom:14px;">
+          <span>منهجية التوثيق: نُميّز بوضوح بين الوثائق الرسمية المثبتة، والروايات التاريخية المنقولة، والمواد التي ما زالت قيد التحقق.</span>
+          <span class="tag tag-gold">دقة ومصداقية</span>
+        </div>
+
+        <div class="filter-strip" id="memFilterStrip">
+          <button class="filter-pill active" onclick="setMemType('all', this)">كل الأرشيف</button>
+          <button class="filter-pill" onclick="setMemType('documents', this)">وثائق ومخطوطات</button>
+          <button class="filter-pill" onclick="setMemType('photos', this)">صور قديمة ومجالس</button>
+          <button class="filter-pill" onclick="setMemType('stories', this)">قصص وذكريات</button>
+          <button class="filter-pill" onclick="setMemType('media', this)">تسجيلات صوتية ومرئية</button>
+        </div>
+
+        <div id="memoryGrid" class="memory-grid"></div>
+      </div>
     </section>
 
     <!-- ======================================================================
@@ -656,9 +719,50 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL 7: BOOK / PUBLICATION DETAIL ==================== -->
+  <div id="bookDetailModal" class="modal-backdrop" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span class="tag tag-gold" id="bmType">كتاب ومؤلَّف</span>
+        <button class="close-btn" onclick="closeAllModals()">✕</button>
+      </div>
+      <h3 id="bmTitle" style="font-size:19px; font-weight:900; line-height:1.4; margin-bottom:6px;"></h3>
+      <div id="bmAuthor" style="font-family:'Cairo'; font-size:13.5px; font-weight:800; color:var(--emerald); margin-bottom:4px;"></div>
+      <div id="bmMeta" style="font-size:12px; color:var(--ink-muted); margin-bottom:14px;"></div>
+      <div style="font-family:'Cairo'; font-size:12px; font-weight:800; color:var(--ink); margin-bottom:4px;">نبذة تعريفية عن الإصدار:</div>
+      <p id="bmSummary" style="font-size:13.5px; color:var(--ink-2); line-height:1.8; margin-bottom:14px;"></p>
+      <div id="bmRights" class="privacy-banner" style="margin-bottom:16px; padding:10px 12px; font-size:12px;"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="bmActionBtn" class="btn-primary" style="flex:1;">قراءة / تحميل الإصدار</button>
+        <button class="btn-outline" onclick="closeAllModals()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 8: FAMILY MEMORY & DOCUMENT VIEWER ==================== -->
+  <div id="memoryDetailModal" class="modal-backdrop" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="tag tag-emerald" id="mmVerif">موثّق</span>
+          <span class="tag tag-gold" id="mmYear">1928</span>
+        </div>
+        <button class="close-btn" onclick="closeAllModals()">✕</button>
+      </div>
+      <div class="lightbox-stage" style="height:220px; margin-bottom:12px;">
+        <img id="mmImg" src="" alt="وثيقة أرشيفية" style="filter:sepia(18%);" />
+      </div>
+      <h3 id="mmTitle" style="font-size:18px; font-weight:900; line-height:1.4; margin-bottom:8px;"></h3>
+      <p id="mmStory" style="font-size:13.5px; color:var(--ink-2); line-height:1.8; margin-bottom:12px;"></p>
+      <div id="mmSource" style="font-family:'Cairo'; font-size:12px; font-weight:700; color:var(--ink); margin-bottom:8px;"></div>
+      <div id="mmPrivacy" class="privacy-banner" style="margin-bottom:14px; padding:9px 12px; font-size:11.5px;"></div>
+      <button class="btn-primary" style="width:100%;" onclick="closeAllModals()">إغلاق</button>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
-  <script src="./olive-tree.js?v=5"></script>
-  <script src="./app.js?v=6"></script>
+  <script src="./olive-tree.js?v=7"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>

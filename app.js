@@ -206,6 +206,171 @@ const COMMITTEES = {
   }
 };
 
+const LIBRARY_BOOKS = [
+  {
+    id: 'book-1',
+    type: 'books',
+    typeLabel: 'كتاب ومؤلَّف',
+    coverStyle: 'emerald-cover',
+    title: 'دراسات معاصرة في القانون الدولي الإنساني',
+    author: 'أ.د. مازن خليل سكيك',
+    year: '2024',
+    publisher: 'دار الفكر القانوني — عمّان',
+    pages: '348 صفحة',
+    canDownload: true,
+    rightsNote: 'متاح للقراءة والتحميل بإذن خطي من المؤلف',
+    summary: 'مرجع أكاديمي معمّق يتناول قواعد الحماية الدولية للمدنيين والأعيان الثقافية والتاريخية، ويضم دراسات حالة تطبيقية موثّقة وملاحق قانونية للباحثين وطلبة الدراسات العليا.',
+    treeId: 'mazen'
+  },
+  {
+    id: 'book-2',
+    type: 'theses',
+    typeLabel: 'رسالة دكتوراه',
+    coverStyle: 'ivory-cover',
+    title: 'أثر التحول الرقمي في حوكمة المؤسسات الأهلية والمجتمعية',
+    author: 'د. سارة خليل سكيك',
+    year: '2026',
+    publisher: 'جامعة القاهرة — كلية الاقتصاد والعلوم الإدارية',
+    pages: '290 صفحة',
+    canDownload: true,
+    rightsNote: 'متاح للاطلاع العلمي بإذن الباحثة',
+    summary: 'أطروحة دكتوراه حائزة على تقدير امتياز مع التوصية بالطبع والتبادل بين الجامعات، وتقدّم نموذجاً عملياً لحفظ الخصوصية وأرشفة البيانات في المنصات المجتمعية.',
+    treeId: 'sara'
+  },
+  {
+    id: 'book-3',
+    type: 'poetry',
+    typeLabel: 'ديوان شعري',
+    coverStyle: '',
+    title: 'أغصان الزيتون — مختارات شعرية من الذاكرة الفلسطينية',
+    author: 'أ. سمير يوسف سكيك',
+    year: '2018',
+    publisher: 'إصدار اللجنة الثقافية لعائلة سكيك',
+    pages: '164 صفحة',
+    canDownload: true,
+    rightsNote: 'حقوق النشر محفوظة للمؤلف واللجنة الثقافية — متاح للقراءة',
+    summary: 'ديوان يجمع قصائد وطنية واجتماعية توثّق الحنين إلى الجذور، وتحتفي بالقيم العائلية الأصيلة ومآثر الأجداد عبر أربعة عقود.',
+    treeId: 'samir'
+  },
+  {
+    id: 'book-4',
+    type: 'research',
+    typeLabel: 'بحث علمي محكّم',
+    coverStyle: 'emerald-cover',
+    title: 'التطورات الحديثة في جراحة الصمامات القلبية بالتدخل المحدود',
+    author: 'د. طارق سمير سكيك',
+    year: '2025',
+    publisher: 'المجلة العربية لأمراض القلب — الرياض',
+    pages: '42 صفحة',
+    canDownload: false,
+    rightsNote: 'عرض تعريفي فقط — حقوق النشر الكاملة محفوظة للمجلة الناشرة',
+    summary: 'دراسة سريرية محكّمة تستعرض أحدث البروتوكولات الجراحية لتحسين سرعة تعافي المرضى وتقليل المضاعفات بعد عمليات الصمامات القلبية.',
+    treeId: 'tariq'
+  },
+  {
+    id: 'book-5',
+    type: 'lectures',
+    typeLabel: 'تسجيل ومحاضرة علمية',
+    coverStyle: 'ivory-cover',
+    title: 'العمارة التراثية الفلسطينية واستدامة المدن الحديثة',
+    author: 'م. ريم سمير سكيك',
+    year: '2025',
+    publisher: 'ندوة اللجنة الثقافية — عمّان',
+    pages: 'محاضرة مصوّرة • 48 دقيقة',
+    canDownload: true,
+    rightsNote: 'تسجيل رسمي متاح لأبناء العائلة بإذن المحاضِرة',
+    summary: 'محاضرة معمارية مصوّرة تشرح فلسفة الحجر والقباب والأفنية في البيوت الفلسطينية التاريخية وكيفية توظيفها في التصميم المعاصر.',
+    treeId: 'reem'
+  }
+];
+
+const MEMORY_ARCHIVE = [
+  {
+    id: 'mem-1',
+    type: 'documents',
+    typeLabel: 'وثيقة ومخطوطة تاريخية',
+    year: '1928',
+    verification: 'verified',
+    verificationLabel: '✓ موثّق بوثيقة رسمية',
+    verificationCls: 'tag-emerald',
+    title: 'سجل الأراضي والعقود القديمة لجذور عائلة سكيك',
+    source: 'المصدر: أرشيف الحاج عبد الله إبراهيم (نسخة مصوّرة معتمدة)',
+    image: './assets/images/heritage-archive.jpg',
+    privacyNote: 'وثيقة مصرح بنشر نسختها التاريخية بعد مراجعة لجنة التوثيق',
+    story: 'وثيقة تاريخية نادرة تعود لعام 1928م تحمل توقيعات وأختام عدد من وجهاء العائلة، وتثبت امتداد الحضور التاريخي للعائلة ومراحل استقرارها وتعاونها المجتمعي.'
+  },
+  {
+    id: 'mem-2',
+    type: 'photos',
+    typeLabel: 'صورة تاريخية للمجلس',
+    year: '1984',
+    verification: 'verified',
+    verificationLabel: '✓ موثّق بوثيقة وصورة',
+    verificationCls: 'tag-emerald',
+    title: 'الصورة التذكارية لتأسيس مجلس عائلة سكيك الأول في الديوان',
+    source: 'المصدر: أرشيف ديوان العائلة الرسمي',
+    image: './assets/images/council-diwan.jpg',
+    privacyNote: 'تمت موافقة ذوي الشخصيات الظاهرة على النشر التوثيقي',
+    story: 'توثّق هذه اللقطة التاريخية الجلسة التأسيسية الأولى لمجلس العائلة عام 1984م بحضور الجيل المؤسس، حيث تم إقرار أول ميثاق للتكافل الاجتماعي وتأسيس الديوان.'
+  },
+  {
+    id: 'mem-3',
+    type: 'stories',
+    typeLabel: 'رواية تاريخية وقصة',
+    year: '1948 – 1967',
+    verification: 'oral',
+    verificationLabel: 'رواية منقولة • موثّقة شفهياً',
+    verificationCls: 'tag-amber',
+    title: 'مراحل انتقال أبناء العائلة وتوزّعهم بين فلسطين والأردن والخليج',
+    source: 'المصدر: مقابلات مسجّلة مع كبار السن — أ. سمير يوسف',
+    image: './assets/images/heritage-archive.jpg',
+    privacyNote: 'رواية شفوية يجري تدقيق تواريخها التفصيلية بالمقارنة مع السجلات',
+    story: 'تجميع لقصص وذكريات كبار السن حول المحطات التاريخية التي مرّت بها العائلة، وكيف حافظ أبناؤها على صلة الرحم والترابط رغم تباعد المسافات.'
+  },
+  {
+    id: 'mem-4',
+    type: 'photos',
+    typeLabel: 'أرشيف المناسبات القديمة',
+    year: '1994',
+    verification: 'verified',
+    verificationLabel: '✓ موثّق بالتاريخ والمصدر',
+    verificationCls: 'tag-emerald',
+    title: 'احتفال العائلة بتخريج الفوج الأول من صندوق دعم الطالب الجامعي',
+    source: 'المصدر: أرشيف اللجنة الثقافية (1994)',
+    image: './assets/images/occasion-wedding.jpg',
+    privacyNote: 'أرشيف عام معتمد للنشر من اللجنة الإعلامية',
+    story: 'أحد أبرز اللقاءات العائلية في تسعينيات القرن الماضي، شهد تكريم أوائل الخريجين الذين دعمهم صندوق العائلة، وكان نقطة انطلاق لتقليد التكريم السنوي.'
+  },
+  {
+    id: 'mem-5',
+    type: 'documents',
+    typeLabel: 'مخطوطة نسب قديمة',
+    year: '1962',
+    verification: 'pending',
+    verificationLabel: 'قيد التحقق والتدقيق',
+    verificationCls: 'tag-slate',
+    title: 'مخطوطة يدوية لفروع العائلة في ستينيات القرن الماضي',
+    source: 'المصدر: مساهمة عائلية قيد المطابقة مع لجنة الشجرة',
+    image: './assets/images/heritage-archive.jpg',
+    privacyNote: 'معروضة بملاحظة «قيد التحقق» التزاماً بمبدأ المصداقية والدقة',
+    story: 'مخطوطة خطّها أحد كبار العائلة باليد عام 1962م، وتعمل لجنة التوثيق ومشرف الشجرة حالياً على مطابقة أسمائها مع السجلات الرسمية قبل اعتماد كافة تفاصيلها.'
+  },
+  {
+    id: 'mem-6',
+    type: 'media',
+    typeLabel: 'تسجيل صوتي ومرئي',
+    year: '2008',
+    verification: 'verified',
+    verificationLabel: '✓ تسجيل أصلي محفوظ',
+    verificationCls: 'tag-emerald',
+    title: 'كلمة الحاج عبد الله إبراهيم حول قيم الإصلاح والتكافل العائلي',
+    source: 'المصدر: تسجيل أرشيف الديوان — مدة 14 دقيقة',
+    image: './assets/images/council-diwan.jpg',
+    privacyNote: 'منشور بإذن أسرة الراحل ضمن موسوعة الراحلين',
+    story: 'تسجيل مؤثّر يوصي فيه المؤسس الأول لمجلس العائلة الأجيال القادمة بالحفاظ على وحدة الصف، وصون كرامة المحتاجين، وتوثيق تاريخ العائلة بأمانة.'
+  }
+];
+
 const DIRECTORY_MEMBERS = [
   { id: 'tariq', name: 'د. طارق سمير', specialty: 'طب وجراحة', title: 'استشاري جراحة القلب', city: 'الرياض', degree: 'زمالة طبية', contact: 'تواصل عبر البريد المعتمد: dr.tariq@skaik-family.org (بموافقته)', treeId: 'tariq' },
   { id: 'reem', name: 'م. ريم سمير', specialty: 'هندسة', title: 'مهندسة معمارية وتصميم عمراني', city: 'عمّان', degree: 'ماجستير هندسة', contact: 'تواصل عبر LinkedIn المعتمد في الملف (بموافقتها)', treeId: 'reem' },
@@ -222,6 +387,9 @@ let activeView = 'home';
 let homeFilter = 'all';
 let archiveYear = 'all';
 let archiveCategory = 'all';
+let activeLibTab = 'books';
+let activeBookType = 'all';
+let activeMemType = 'all';
 let activeLightboxOcc = null;
 let activeLightboxIdx = 0;
 
@@ -245,7 +413,7 @@ function switchView(view) {
     if (next) next.classList.add('active');
     activeView = view;
 
-    ['home', 'council', 'tree', 'archive', 'directory'].forEach(k => {
+    ['home', 'council', 'tree', 'archive', 'library', 'directory'].forEach(k => {
       document.getElementById('dnav-' + k)?.classList.toggle('active', k === view);
       document.getElementById('mnav-' + k)?.classList.toggle('active', k === view);
     });
@@ -648,6 +816,127 @@ function updateContribHint() {
   }
 }
 
+function switchLibTab(tab) {
+  activeLibTab = tab;
+  document.getElementById('libtab-books')?.classList.toggle('active', tab === 'books');
+  document.getElementById('libtab-memory')?.classList.toggle('active', tab === 'memory');
+  document.getElementById('libPanelBooks').style.display = tab === 'books' ? 'block' : 'none';
+  document.getElementById('libPanelMemory').style.display = tab === 'memory' ? 'block' : 'none';
+}
+
+function setBookType(type, btn) {
+  activeBookType = type;
+  document.querySelectorAll('#bookFilterStrip .filter-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderLibraryBooks();
+}
+
+function setMemType(type, btn) {
+  activeMemType = type;
+  document.querySelectorAll('#memFilterStrip .filter-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderMemoryArchive();
+}
+
+function renderLibraryBooks() {
+  const grid = document.getElementById('booksGrid');
+  if (!grid) return;
+  const q = (document.getElementById('bookSearch')?.value || '').trim();
+  const list = LIBRARY_BOOKS.filter(b =>
+    (activeBookType === 'all' || b.type === activeBookType) &&
+    (!q || b.title.includes(q) || b.author.includes(q) || b.summary.includes(q))
+  );
+  grid.innerHTML = list.length ? list.map(b => `
+    <article class="book-card" onclick="openBookModal('${b.id}')">
+      <div class="book-cover ${b.coverStyle}">
+        <span class="book-cover-type">${b.typeLabel}</span>
+        <span class="book-cover-title">${b.title}</span>
+        <span class="book-cover-year">${b.year}</span>
+      </div>
+      <div class="book-info">
+        <div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:5px;">
+            <span class="tag tag-gold">${b.typeLabel}</span>
+            <span class="tag ${b.canDownload ? 'tag-emerald' : 'tag-slate'}">${b.canDownload ? 'متاح للقراءة' : 'تعريفي فقط'}</span>
+          </div>
+          <h4>${b.title}</h4>
+          <div class="book-author">${b.author}</div>
+          <p class="book-desc">${b.summary}</p>
+        </div>
+        <div class="book-meta-foot">
+          <span>${b.publisher} • ${b.year}</span>
+          <span style="color:var(--gold); font-family:'Cairo'; font-weight:800;">التفاصيل ←</span>
+        </div>
+      </div>
+    </article>
+  `).join('') : `<p style="padding:20px; color:var(--ink-muted);">لا توجد إصدارات مطابقة للبحث.</p>`;
+}
+
+function renderMemoryArchive() {
+  const grid = document.getElementById('memoryGrid');
+  if (!grid) return;
+  const list = MEMORY_ARCHIVE.filter(m => activeMemType === 'all' || m.type === activeMemType);
+  grid.innerHTML = list.map(m => `
+    <article class="memory-card" onclick="openMemoryModal('${m.id}')">
+      <div class="memory-thumb">
+        <img src="${m.image}" alt="${m.title}" />
+        <span class="memory-year-badge">${m.year}</span>
+      </div>
+      <div class="memory-body">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="tag ${m.verificationCls}">${m.verificationLabel}</span>
+          <span class="tag tag-gold">${m.typeLabel}</span>
+        </div>
+        <h4>${m.title}</h4>
+        <p>${m.story}</p>
+        <div class="memory-source">
+          <span>${m.source}</span>
+          <span style="color:var(--gold); font-family:'Cairo'; font-weight:800;">قراءة الوثيقة ←</span>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function openBookModal(bookId) {
+  const b = LIBRARY_BOOKS.find(x => x.id === bookId);
+  if (!b) return;
+  document.getElementById('bmType').textContent = b.typeLabel;
+  document.getElementById('bmTitle').textContent = b.title;
+  document.getElementById('bmAuthor').textContent = `المؤلف: ${b.author}`;
+  document.getElementById('bmMeta').textContent = `${b.publisher}  •  سنة النشر: ${b.year}  •  ${b.pages}`;
+  document.getElementById('bmSummary').textContent = b.summary;
+  document.getElementById('bmRights').textContent = b.rightsNote;
+  const actionBtn = document.getElementById('bmActionBtn');
+  if (b.canDownload) {
+    actionBtn.textContent = 'قراءة / تحميل الإصدار (PDF) ←';
+    actionBtn.onclick = () => { closeAllModals(); showToast(`تم فتح نسخة القراءة المعتمدة: ${b.title}`); };
+  } else {
+    actionBtn.textContent = 'طلب نسخة مرجعية عبر اللجنة الثقافية';
+    actionBtn.onclick = () => { closeAllModals(); openContributeModal('news'); };
+  }
+  document.getElementById('bookDetailModal').classList.add('open');
+}
+
+function openMemoryModal(memId) {
+  const m = MEMORY_ARCHIVE.find(x => x.id === memId);
+  if (!m) return;
+  document.getElementById('mmImg').src = m.image;
+  document.getElementById('mmVerif').className = `tag ${m.verificationCls}`;
+  document.getElementById('mmVerif').textContent = m.verificationLabel;
+  document.getElementById('mmYear').textContent = `${m.typeLabel} • ${m.year}`;
+  document.getElementById('mmTitle').textContent = m.title;
+  document.getElementById('mmStory').textContent = m.story;
+  document.getElementById('mmSource').textContent = m.source;
+  document.getElementById('mmPrivacy').textContent = m.privacyNote;
+  document.getElementById('memoryDetailModal').classList.add('open');
+}
+
+function openLibraryView(tab = 'books') {
+  switchView('library');
+  switchLibTab(tab);
+}
+
 function openSectionMoreModal(sectionKey) {
   const titleEl = document.getElementById('moreModalTitle');
   const subEl = document.getElementById('moreModalSub');
@@ -753,6 +1042,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderHomeFeed();
   renderCouncilPage();
   renderArchive();
+  renderLibraryBooks();
+  renderMemoryArchive();
   renderCouncilTimeline(0);
   renderCommittee('relief');
   renderDirectory();
@@ -764,39 +1055,31 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// =============================================================================
-// LIVE DEVICE PREVIEW SWITCHER (Mobile 390px / iPad 820px / Desktop 100%)
-// =============================================================================
 if (window.self !== window.top || new URLSearchParams(location.search).get('embed') === '1') {
   document.body.classList.add('in-device-frame');
 }
-
 function setPreviewDevice(mode) {
   const stage = document.getElementById('deviceStage');
   const bezel = document.getElementById('deviceBezel');
   const frame = document.getElementById('deviceIframe');
   const lbl = document.getElementById('deviceStageLabel');
   if (!stage || !bezel || !frame) return;
-
   ['desktop', 'tablet', 'mobile'].forEach(k => {
     document.getElementById('dev-' + k)?.classList.toggle('active', k === mode);
   });
-
   if (mode === 'desktop') {
     document.body.classList.remove('previewing-device');
     stage.classList.remove('open');
     if (window.SkaikTree) setTimeout(() => SkaikTree.resizeCanvas(), 80);
     return;
   }
-
   if (!frame.dataset.loaded) {
     const url = new URL(window.location.href);
     url.searchParams.set('embed', '1');
-    url.searchParams.set('v', '6');
+    url.searchParams.set('v', '7');
     frame.src = url.toString();
     frame.dataset.loaded = '1';
   }
-
   document.body.classList.add('previewing-device');
   stage.classList.add('open');
   bezel.className = 'device-bezel ' + mode;
