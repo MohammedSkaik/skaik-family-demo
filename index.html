@@ -114,6 +114,7 @@
         </div>
         <div class="cond-actions">
           <button class="btn-gold" onclick="openLightbox('occ-5')">تفاصيل التعزية</button>
+          <button class="btn-outline" style="background:rgba(255,255,255,0.08); color:#F5F2EC; border-color:rgba(212,178,76,0.45);" onclick="switchView('archive'); setArchiveCategory('condolences', document.querySelector('#archiveCatStrip button:last-child'));">المزيد من التعازي ←</button>
           <button class="btn-outline" style="background:rgba(255,255,255,0.08); color:#F5F2EC; border-color:rgba(212,178,76,0.45);" onclick="toggleMourningMode()">◼ معاينة ثيم الحداد</button>
         </div>
       </div>
@@ -126,7 +127,7 @@
               <h2>أحدث الأحداث والمناسبات</h2>
               <p>متابعة متجددة لأفراح العائلة وإنجازاتها وأخبار المجلس وأرشيف المناسبات</p>
             </div>
-            <button class="sec-link" onclick="switchView('archive')">الأرشيف السنوي ←</button>
+            <button class="sec-link" onclick="switchView('archive')">المزيد ←</button>
           </div>
 
           <div class="filter-strip" id="homeFilterStrip">
@@ -152,7 +153,7 @@
             <h3 style="font-size:17px; font-weight:900; margin-top:6px;">أعضاء مجلس عائلة سكيك</h3>
             <p style="font-size:12px; color:var(--ink-2);">اضغط على أي شخصية لعرض النبذة الكاملة، أو استعرض كافة المجالس منذ 1984.</p>
             <div id="homeCouncilPeople" class="home-council-people"></div>
-            <button class="btn-primary" style="width:100%;" onclick="switchView('council')">كافة أعضاء المجلس والمجالس السابقة ←</button>
+            <button class="btn-primary" style="width:100%;" onclick="switchView('council')">المزيد — كافة أعضاء المجلس والمجالس السابقة ←</button>
           </div>
 
           <!-- Compact, Balanced Olive Tree Entry Card -->
@@ -163,7 +164,7 @@
             </div>
             <h4 style="font-size:15px;">شجرة عائلة سكيك (شجرة الزيتون)</h4>
             <p style="font-size:12px; color:var(--ink-2);">استكشف الأجيال بالزووم السلس وابحث بالاسم أو احسب صلة القرابة.</p>
-            <button class="btn-outline" style="width:100%; margin-top:4px;" onclick="switchView('tree')">افتح شجرة الزيتون ←</button>
+            <button class="btn-outline" style="width:100%; margin-top:4px;" onclick="switchView('tree')">المزيد — افتح شجرة الزيتون ←</button>
           </div>
         </aside>
       </div>
@@ -175,7 +176,7 @@
             <h2>مجالس العائلة عبر التاريخ</h2>
             <p>اختر أي مرحلة تاريخية لاستعراض رؤساء المجلس وإنجازاته الموثّقة</p>
           </div>
-          <button class="sec-link" onclick="openContributeModal('doc')">أرسل وثيقة لمجلس سابق +</button>
+          <button class="sec-link" onclick="switchView('council')">المزيد ←</button>
         </div>
 
         <div class="timeline-years" id="homeTimelineYears">
@@ -195,7 +196,7 @@
             <h2>أعلام وشخصيات العائلة</h2>
             <p>اضغط على أي شخصية لقراءة نبذتها وإنجازاتها في خدمة العائلة والمجتمع</p>
           </div>
-          <button class="sec-link" onclick="switchView('directory')">دليل العائلة ←</button>
+          <button class="sec-link" onclick="openSectionMoreModal('figures')">المزيد ←</button>
         </div>
         <div class="figures-grid">
           <div class="fig-card" onclick="openCouncilMemberModal('cm-abdullah')">
@@ -228,6 +229,7 @@
             <h2>لجان العائلة ومبادراتها</h2>
             <p>تصفّح أعمال اللجان وتقاريرها وتواصل معها مباشرة بضوابط خصوصية معتمدة</p>
           </div>
+          <button class="sec-link" onclick="openSectionMoreModal('committees')">المزيد ←</button>
         </div>
 
         <div class="committee-tabs">
@@ -246,7 +248,7 @@
             <h2>المكتبة وذاكرة العائلة (بدرجات التوثيق)</h2>
             <p>نُميّز بدقة بين الوثائق المثبتة والروايات المنقولة وما لا يزال قيد التحقق</p>
           </div>
-          <button class="sec-link" onclick="openContributeModal('doc')">ساهم بكتاب أو وثيقة +</button>
+          <button class="sec-link" onclick="openSectionMoreModal('library')">المزيد ←</button>
         </div>
         <div class="docs-grid">
           <div class="doc-card">
@@ -605,6 +607,23 @@
       <div style="display:flex; gap:8px;">
         <button class="btn-primary" style="flex:1;" onclick="closeAllModals()">إغلاق</button>
         <button id="cmModalTreeBtn" class="btn-outline">عرض في الشجرة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: SECTION MORE DETAILS ==================== -->
+  <div id="sectionMoreModal" class="modal-backdrop" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-card" style="max-width:640px;">
+      <div class="modal-top">
+        <div>
+          <h3 id="moreModalTitle" style="font-size:18px; font-weight:900;">تفاصيل القسم</h3>
+          <p id="moreModalSub" style="font-size:12px; color:var(--ink-muted); margin-top:2px;"></p>
+        </div>
+        <button class="close-btn" onclick="closeAllModals()">✕</button>
+      </div>
+      <div id="moreModalBody"></div>
+      <div style="margin-top:14px;">
+        <button class="btn-primary" style="width:100%;" onclick="closeAllModals()">إغلاق</button>
       </div>
     </div>
   </div>

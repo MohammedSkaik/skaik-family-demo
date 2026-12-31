@@ -648,6 +648,60 @@ function updateContribHint() {
   }
 }
 
+function openSectionMoreModal(sectionKey) {
+  const titleEl = document.getElementById('moreModalTitle');
+  const subEl = document.getElementById('moreModalSub');
+  const bodyEl = document.getElementById('moreModalBody');
+  if (!titleEl || !bodyEl) return;
+
+  if (sectionKey === 'figures') {
+    titleEl.textContent = 'أعلام وشخصيات عائلة سكيك';
+    subEl.textContent = 'موسوعة تعريفية بالشخصيات التي أسهمت في خدمة العائلة والمجتمع والوطن';
+    bodyEl.innerHTML = `<div style="display:grid; gap:10px;">${ALL_COUNCIL_MEMBERS.map(m => `
+      <div class="home-person-mini" onclick="closeAllModals(); openCouncilMemberModal('${m.id}')">
+        <img src="${m.photo}" alt="${m.name}" />
+        <div class="cm-info">
+          <h4>${m.name}</h4>
+          <div class="cm-role">${m.role} • ${m.term}</div>
+          <div style="font-size:11.5px; color:var(--ink-2); margin-top:2px;">${m.bio.slice(0, 90)}...</div>
+        </div>
+        <span style="color:var(--gold); font-size:12px; font-weight:800;">السيرة ←</span>
+      </div>
+    `).join('')}</div>`;
+  } else if (sectionKey === 'committees') {
+    titleEl.textContent = 'لجان عائلة سكيك — التفاصيل والضوابط';
+    subEl.textContent = 'نظرة موسّعة على أعمال اللجان الثلاث ومشاريعها وضوابط الخصوصية المعتمدة';
+    bodyEl.innerHTML = `<div style="display:grid; gap:12px;">${Object.values(COMMITTEES).map(c => `
+      <div class="doc-card">
+        <span class="tag ${c.badgeCls}" style="align-self:flex-start;">${c.badge}</span>
+        <h4>${c.title}</h4>
+        <p style="font-size:12.5px; color:var(--ink-2);">${c.desc}</p>
+        <div class="comm-metrics" style="margin-top:6px;">
+          ${c.metrics.map(m => `<div class="comm-metric" style="padding:8px;"><strong style="font-size:15px;">${m.v}</strong><span>${m.l}</span></div>`).join('')}
+        </div>
+      </div>
+    `).join('')}</div>`;
+  } else if (sectionKey === 'library') {
+    titleEl.textContent = 'المكتبة والكتب وذاكرة العائلة';
+    subEl.textContent = 'إصدارات أبناء العائلة والوثائق التاريخية المصنّفة حسب درجة التوثيق';
+    const items = [
+      { tag: '✓ موثّق بوثيقة رسمية', cls: 'tag-emerald', title: 'سجل جذور عائلة سكيك والوثائق العثمانية', desc: 'مخطوطات وسجلات قديمة موثّقة بالمصدر والتاريخ وموافقة أصحابها.' },
+      { tag: 'كتاب موثّق • 2024', cls: 'tag-gold', title: 'دراسات في القانون الدولي — أ.د. مازن خليل سكيك', desc: 'مرجع أكاديمي منشور بإذن المؤلف ضمن مكتبة أبناء العائلة.' },
+      { tag: 'رسالة دكتوراه • 2026', cls: 'tag-gold', title: 'أطروحة الدكتوراه — د. سارة خليل سكيك', desc: 'أطروحة علمية حائزة على تقدير امتياز ومكرّمة من اللجنة الثقافية.' },
+      { tag: 'رواية منقولة • قيد التحقق', cls: 'tag-amber', title: 'مراحل انتقال العائلة وانتشارها في المهجر', desc: 'توثيق شفهي من كبار السن يجري تدقيقه ومطابقته مع السجلات.' },
+      { tag: 'أرشيف صوتي ومرئي', cls: 'tag-slate', title: 'ذكريات الديوان والمجالس السابقة (1984 – 2019)', desc: 'صور قديمة وتسجيلات محفوظة للأجيال القادمة مع وصف ومصدر كل مادة.' },
+    ];
+    bodyEl.innerHTML = `<div style="display:grid; gap:10px;">${items.map(it => `
+      <div class="doc-card">
+        <span class="tag ${it.cls}" style="align-self:flex-start;">${it.tag}</span>
+        <h4>${it.title}</h4>
+        <p style="font-size:12.5px; color:var(--ink-2);">${it.desc}</p>
+      </div>
+    `).join('')}</div>`;
+  }
+  document.getElementById('sectionMoreModal').classList.add('open');
+}
+
 function submitContribution(e) {
   e.preventDefault();
   const title = document.getElementById('contribTitle').value.trim();
