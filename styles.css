@@ -1164,3 +1164,39 @@ html, body {
   .tree-shell { grid-template-columns: minmax(0, 1fr) 360px; }
   .dir-grid, .council-members-grid, .past-members-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+
+/* Mobile Centered Photo-on-Top Layout (Full-Width Text & Buttons Below!) */
+@media (max-width: 639px) {
+  .cond-head { justify-content: center; text-align: center; }
+  .cond-body {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .cond-portrait { width: 88px; height: 88px; border-radius: 20px; }
+
+  .occ-main {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .occ-thumb {
+    width: 150px;
+    height: 112px;
+    border-radius: 16px;
+  }
+  .occ-meta { justify-content: center; }
+  .occ-title { font-size: 14.5px; text-align: center; }
+  .occ-excerpt { text-align: center; }
+
+  .cm-card-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .cm-photo { width: 82px; height: 82px; border-radius: 20px; }
+  .cm-bio-full { text-align: center; }
+}

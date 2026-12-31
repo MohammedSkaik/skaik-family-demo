@@ -792,6 +792,7 @@ function setPreviewDevice(mode) {
   if (!frame.dataset.loaded) {
     const url = new URL(window.location.href);
     url.searchParams.set('embed', '1');
+    url.searchParams.set('v', '5');
     frame.src = url.toString();
     frame.dataset.loaded = '1';
   }
