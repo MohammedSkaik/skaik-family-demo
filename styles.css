@@ -1038,3 +1038,129 @@ body.previewing-device > .main-wrap,
 body.previewing-device > .mobile-dock {
   display: none !important;
 }
+
+
+/* ============================================================================
+   STRICT MOBILE 390px RESPONSIVE LOCK (ZERO HORIZONTAL OVERFLOW)
+   ============================================================================ */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+.main-wrap, .ticker-wrap, .mourning-banner, .site-header,
+.home-grid, .tree-shell, .timeline-stage, .comm-panel,
+.condolences-spotlight, .occ-card, .occ-main, .occ-body,
+.sec-head, .sec-head > div, .cond-body, .cond-body > div,
+.cm-card, .cm-card-top, .cm-info, .home-person-mini {
+  min-width: 0;
+  max-width: 100%;
+}
+.home-grid, .tree-shell, .timeline-stage, .comm-panel, .condolences-spotlight,
+.council-members-grid, .past-members-row, .docs-grid, .dir-grid, .directory-controls {
+  grid-template-columns: minmax(0, 1fr);
+}
+.home-grid > *, .tree-shell > *, .timeline-stage > *, .comm-panel > *, .condolences-spotlight > * {
+  min-width: 0;
+  width: 100%;
+}
+.occ-title, .occ-excerpt, .sec-head h2, .sec-head h3, .sec-head p,
+.condolences-spotlight h3, .condolences-spotlight p, .mourning-headline, .mourning-sub {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Native App-Style 5-Tab Bottom Dock on Mobile (fits 320px–440px cleanly with ZERO clipping!) */
+.mobile-dock {
+  width: calc(100% - 20px);
+  max-width: 420px;
+  padding: 6px 6px;
+  gap: 2px;
+}
+.dock-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  padding: 7px 2px;
+  font-size: 10px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.dock-btn.active {
+  padding: 7px 4px;
+  border-radius: 20px;
+}
+
+/* Crisp Mobile Typography & Spacing (< 640px) */
+@media (max-width: 639px) {
+  .header-inner { padding: 8px 12px; gap: 8px; }
+  .brand-wrap img { height: 34px; }
+  .mourning-toggle-btn { height: 34px; padding: 0 10px; font-size: 11px; }
+  .cmd-search-btn { height: 34px; width: 34px; padding: 0; justify-content: center; }
+
+  .ticker-wrap, .main-wrap, .mourning-banner { padding: 0 12px; }
+  .ticker-bar { padding: 6px 10px; gap: 8px; }
+  .ticker-link { font-size: 12px; }
+
+  .condolences-spotlight { padding: 14px; gap: 12px; border-radius: 18px; }
+  .cond-portrait { width: 54px; height: 54px; border-radius: 13px; }
+  .condolences-spotlight h3 { font-size: 14.5px !important; line-height: 1.45; }
+  .condolences-spotlight p { font-size: 12px !important; line-height: 1.55; }
+  .cond-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .cond-actions button { width: 100%; padding: 8px 8px; font-size: 11px; }
+  .cond-actions button:last-child { grid-column: 1 / -1; }
+
+  .sec-head { flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .sec-head h2 { font-size: 17px; }
+  .sec-head h3 { font-size: 15.5px; }
+  .sec-head p { font-size: 11.5px; }
+
+  .occ-card { padding: 12px; border-radius: 16px; }
+  .occ-main { gap: 10px; }
+  .occ-thumb { width: 78px; height: 78px; border-radius: 12px; }
+  .occ-title { font-size: 13.5px; line-height: 1.45; }
+  .occ-excerpt { font-size: 12px; }
+  .occ-footer { flex-direction: column; align-items: stretch; gap: 8px; }
+  .occ-footer > span { display: none; }
+  .card-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .mini-action { justify-content: center; padding: 7px 8px; font-size: 11px; }
+
+  .mourning-banner-inner { padding: 26px 16px 22px; border-radius: 20px; }
+  .mourning-corner-ribbon { position: static; margin-bottom: 10px; }
+  .mourning-verse { font-size: 16px; margin: 6px auto 14px; }
+  .mourning-portrait-wrap { width: 96px; height: 96px; }
+  .mourning-headline { font-size: 19px; }
+  .mourning-sub { font-size: 13px; margin-bottom: 16px; }
+  .mourning-actions { flex-direction: column; width: 100%; }
+  .mourning-actions button { width: 100%; }
+
+  .figures-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .fig-card { padding: 12px 8px; }
+  .fig-card h4 { font-size: 13px; }
+  .comm-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .comm-metric { padding: 8px 4px; }
+  .comm-metric strong { font-size: 15px; }
+  .comm-metric span { font-size: 10px; }
+
+  .tree-viewport { height: 470px; border-radius: 20px; }
+  .kinship-bar { flex-direction: column; align-items: stretch; }
+  .kinship-bar select, .kinship-bar button { width: 100%; }
+}
+
+@media (min-width: 768px) {
+  .figures-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .docs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dir-grid, .council-members-grid, .past-members-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .timeline-stage { grid-template-columns: minmax(0, 1fr); }
+  .comm-panel { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .directory-controls { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .condolences-spotlight { grid-template-columns: minmax(0, 1.6fr) auto; }
+}
+@media (min-width: 1024px) {
+  .home-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .tree-shell { grid-template-columns: minmax(0, 1fr) 360px; }
+  .dir-grid, .council-members-grid, .past-members-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
