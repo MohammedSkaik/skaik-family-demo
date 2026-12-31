@@ -69,23 +69,39 @@
     </div>
   </header>
 
-  <!-- ==================== OFFICIAL MOURNING BANNER (AUTO-SHOWN IN MOURNING MODE) ==================== -->
-  <div class="mourning-banner" aria-live="polite">
+  <!-- ==================== MONUMENTAL OFFICIAL MOURNING STATEMENT (MOURNING MODE) ==================== -->
+  <section class="mourning-banner" aria-live="polite">
     <div class="mourning-banner-inner">
-      <div style="display:flex; align-items:center; gap:16px; flex:1; min-width:260px;">
-        <img src="./assets/images/member-elder.jpg" alt="فقيد العائلة" class="cond-portrait" style="width:74px; height:74px;" />
-        <div>
-          <span class="mourning-ribbon-badge">◼ إعلان حداد رسمي • إنا لله وإنا إليه راجعون</span>
-          <h2 style="font-size:18px; font-weight:900; color:#F5F2EC; margin-bottom:4px;">تنعى عائلة سكيك ومجلسها فقيدها الكبير الحاج محمود سكيك (رحمه الله)</h2>
-          <p style="font-size:12.5px; color:#C5BEB2;">تُقبل التعازي للرجال في ديوان العائلة بعد صلاة العصر لمدة ثلاثة أيام — نسأل الله له الرحمة والمغفرة.</p>
+      <span class="mourning-corner-ribbon">◼ حداد رسمي في عائلة سكيك</span>
+      <div class="mourning-verse">﴿ يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ ارْجِعِي إِلَى رَبِّكِ رَاضِيَةً مَرْضِيَّةً ﴾</div>
+      <div class="mourning-portrait-wrap">
+        <img src="./assets/images/member-elder.jpg" alt="فقيد العائلة الحاج محمود سكيك" />
+      </div>
+      <h1 class="mourning-headline">إنا لله وإنا إليه راجعون — تنعى عائلة سكيك ومجلسها فقيدها الكبير الحاج محمود سكيك (رحمه الله)</h1>
+      <p class="mourning-sub">بقلوب مؤمنة بقضاء الله وقدره، وببالغ الحزن والأسى، ينعى مجلس عائلة سكيك وأبناء العائلة في الوطن والمهجر فقيدهم الكبير وأحد أعمدة المجلس التأسيسي الأوائل، سائلين المولى عز وجل أن يتغمّده بواسع رحمته ويسكنه فسيح جناته.</p>
+
+      <div class="mourning-details-grid">
+        <div class="mourning-detail-box">
+          <span>صلاة الجنازة والدفن</span>
+          <strong>اليوم بعد صلاة الظهر — المسجد العمري الكبير، والدفن في مقبرة العائلة</strong>
+        </div>
+        <div class="mourning-detail-box">
+          <span>مكان وزمان تقبّل التعازي</span>
+          <strong>ديوان عائلة سكيك — يومياً بعد صلاة العصر لمدة ثلاثة أيام</strong>
+        </div>
+        <div class="mourning-detail-box">
+          <span>التعزية لأبناء العائلة في المهجر</span>
+          <strong>متاحة عبر سجل الترحم الرسمي وصفحة الفقيد في موسوعة الراحلين</strong>
         </div>
       </div>
-      <div class="cond-actions">
-        <button class="btn-gold" onclick="openLightbox('occ-5')">صفحة التعزية والترحم</button>
-        <button class="btn-outline" onclick="toggleMourningMode()">إنهاء المعاينة</button>
+
+      <div class="mourning-actions">
+        <button class="btn-gold" style="padding:11px 22px; font-size:13.5px;" onclick="openLightbox('occ-5')">سجل الترحم وتفاصيل التعزية</button>
+        <button class="btn-outline" style="padding:11px 20px; background:rgba(255,255,255,0.08); color:#F5F2EB; border-color:rgba(182,157,99,0.5);" onclick="openCouncilMemberModal('cm-mahmoud')">سيرة الفقيد ومآثره</button>
+        <button class="btn-outline" style="padding:11px 18px; background:transparent; color:#C4BCB0; border-color:rgba(255,255,255,0.2);" onclick="toggleMourningMode()">إنهاء وضع الحداد</button>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- ==================== INTERACTIVE LIVE NEWS TICKER ==================== -->
   <div class="ticker-wrap">

@@ -624,83 +624,58 @@ button, input, select, textarea { font-family: inherit; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* ============================================================================
-   OFFICIAL MOURNING THEME MODE (وضع الحداد الرسمي عند وفاة أحد كبار العائلة)
+   OFFICIAL MOURNING THEME MODE (ثيم الحداد الرسمي — وقور، مريح للعين، ونعي مهيب)
    ============================================================================ */
 body.mourning-mode {
-  --bg-page: #121212;
-  --bg-alabaster: #1A1A19;
-  --bg-warm: #232220;
-  --gold: #B09860;
-  --gold-bright: #9E8650;
-  --gold-soft: #22201B;
-  --gold-hairline: #322F28;
-  --emerald: #2B302E;
-  --emerald-soft: #212523;
-  --emerald-border: #3B423F;
-  --ink: #F2EFE9;
-  --ink-2: #B8B2A7;
-  --ink-muted: #8A847A;
-  --slate-bg: #1B1B1A;
-  --shadow-soft: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
-  --shadow-gold: 0 16px 36px -14px rgba(0, 0, 0, 0.65);
+  --bg-page: #F2F1EE;
+  --bg-alabaster: #EAE8E3;
+  --bg-warm: #E0DDD6;
+  --gold: #8E7A4E;
+  --gold-bright: #A48E5C;
+  --gold-soft: #ECEAE3;
+  --gold-hairline: #D4D0C7;
+  --emerald: #262523;
+  --emerald-soft: #E5E4E0;
+  --emerald-border: #C5C2BA;
+  --ink: #161514;
+  --ink-2: #4A4844;
+  --ink-muted: #75726B;
+  --slate-bg: #E7E5E0;
 }
 body.mourning-mode .site-header {
-  background: rgba(18, 18, 18, 0.94);
-  border-bottom-color: #322F28;
+  background: rgba(18, 17, 16, 0.96);
+  border-bottom-color: #3A352A;
 }
-body.mourning-mode .occ-card,
-body.mourning-mode .cm-card,
-body.mourning-mode .cm-card.president,
-body.mourning-mode .current-council-hero,
-body.mourning-mode .member-card,
-body.mourning-mode .fig-card,
-body.mourning-mode .comm-panel,
-body.mourning-mode .modal-card,
-body.mourning-mode .doc-card,
-body.mourning-mode .filter-pill,
-body.mourning-mode .btn-outline,
-body.mourning-mode .tl-ach-item,
-body.mourning-mode .dir-input,
-body.mourning-mode .tree-search-box,
-body.mourning-mode .search-results {
-  background: #1A1A19 !important;
-  color: #F2EFE9 !important;
-  border-color: #322F28 !important;
+body.mourning-mode .brand-tagline strong { color: #F4F1EA; }
+body.mourning-mode .brand-tagline span { color: #B4AC9E; }
+body.mourning-mode .desktop-nav {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(164,142,92,0.3);
 }
+body.mourning-mode .desktop-nav button { color: #CFC9BE; }
+body.mourning-mode .desktop-nav button:hover { color: #fff; background: rgba(255,255,255,0.08); }
+body.mourning-mode .desktop-nav button.active { background: #A48E5C; color: #121110; }
+body.mourning-mode .cmd-search-btn {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(164,142,92,0.35);
+  color: #E8E3D8;
+}
+body.mourning-mode .ticker-bar {
+  background: #1B1A18;
+  border-color: #3D372B;
+}
+body.mourning-mode .ticker-link { color: #EAE5DA; }
+body.mourning-mode .ticker-badge { background: #0B0B0A; color: #D8C496; border: 1px solid #6E5F3E; }
 body.mourning-mode .occ-thumb img,
 body.mourning-mode .council-tile img,
 body.mourning-mode .cm-photo,
+body.mourning-mode .home-person-mini img,
 body.mourning-mode .tl-img {
-  filter: grayscale(82%) contrast(1.04);
+  filter: grayscale(88%) contrast(1.03);
 }
-body.mourning-mode .ticker-bar {
-  background: #1A1A19;
-  border-color: #3B362B;
-}
-body.mourning-mode .ticker-badge { background: #2D2A24; color: #D4C39B; border: 1px solid #594F3B; }
-body.mourning-mode .btn-gold { background: linear-gradient(135deg, #9E8650, #7A673B); color: #121212; }
-body.mourning-mode .tree-viewport {
-  background: radial-gradient(circle at 50% 52%, #1E1D1B 0%, #141413 100%);
-}
+/* Hide smaller redundant condolence strip when Monumental Mourning Banner is active */
+body.mourning-mode .condolences-spotlight { display: none; }
 
-/* Official Mourning Banner (visible when Mourning Mode is ON) */
-.mourning-banner {
-  display: none;
-  max-width: 1340px; margin: 14px auto 0; padding: 0 16px;
-}
-body.mourning-mode .mourning-banner { display: block; animation: pageIn 0.5s var(--spring) both; }
-.mourning-banner-inner {
-  background: linear-gradient(135deg, #0D0D0D 0%, #1A1917 55%, #0E0E0D 100%);
-  border: 1.5px solid #8A7648; border-radius: 22px; padding: 20px 22px;
-  display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
-  box-shadow: 0 20px 44px -14px rgba(0,0,0,0.65);
-}
-.mourning-ribbon-badge {
-  display: inline-flex; align-items: center; gap: 7px;
-  background: #000000; color: #D8C496; border: 1px solid #75643D;
-  font-family: 'Cairo', sans-serif; font-size: 11px; font-weight: 800;
-  padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
-}
 .mourning-toggle-btn {
   display: inline-flex; align-items: center; gap: 6px; height: 38px;
   padding: 0 13px; border-radius: 999px; border: 1px solid rgba(28,25,23,0.28);
@@ -709,7 +684,79 @@ body.mourning-mode .mourning-banner { display: block; animation: pageIn 0.5s var
 }
 .mourning-toggle-btn:hover { background: #1C1917; color: #F2EFE9; border-color: #1C1917; }
 body.mourning-mode .mourning-toggle-btn {
-  background: #B09860; color: #121212; border-color: #B09860;
+  background: #A48E5C; color: #121110; border-color: #A48E5C;
+}
+
+/* MONUMENTAL BREAKING OFFICIAL MOURNING STATEMENT */
+.mourning-banner {
+  display: none;
+  max-width: 1340px; margin: 18px auto 6px; padding: 0 16px;
+}
+body.mourning-mode .mourning-banner { display: block; animation: pageIn 0.55s var(--spring) both; }
+.mourning-banner-inner {
+  position: relative; overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #24211B 0%, #121110 58%, #0B0B0A 100%);
+  border: 2px solid #9E8650; border-radius: 28px;
+  padding: 36px 26px 32px;
+  text-align: center;
+  color: #F5F2EB;
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.55);
+}
+.mourning-corner-ribbon {
+  position: absolute; top: 18px; right: 18px;
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #000000; color: #DEC996; border: 1px solid #7A6943;
+  font-family: 'Cairo', sans-serif; font-size: 11.5px; font-weight: 800;
+  padding: 5px 14px; border-radius: 999px;
+}
+.mourning-verse {
+  font-family: 'Cairo', sans-serif;
+  font-size: 19px; font-weight: 700; color: #DEC996;
+  margin: 26px auto 18px; letter-spacing: 0.2px;
+}
+.mourning-portrait-wrap {
+  width: 118px; height: 118px; margin: 0 auto 18px;
+  border-radius: 28px; padding: 4px;
+  background: linear-gradient(135deg, #B69D63, #3F3725);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.6);
+}
+.mourning-portrait-wrap img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 24px;
+  filter: grayscale(92%) contrast(1.06); display: block;
+}
+.mourning-headline {
+  font-family: 'Cairo', sans-serif;
+  font-size: 24px; font-weight: 900; color: #FFFFFF; line-height: 1.45;
+  max-width: 820px; margin: 0 auto 10px;
+}
+.mourning-sub {
+  font-size: 15px; color: #CBC4B8; max-width: 720px; margin: 0 auto 24px; line-height: 1.8;
+}
+.mourning-details-grid {
+  display: grid; grid-template-columns: 1fr; gap: 12px;
+  max-width: 960px; margin: 0 auto 24px; text-align: right;
+}
+.mourning-detail-box {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(182, 157, 99, 0.32);
+  border-radius: 18px; padding: 14px 18px;
+}
+.mourning-detail-box span {
+  display: block; font-family: 'Cairo', sans-serif; font-size: 11.5px; font-weight: 800; color: #DEC996; margin-bottom: 4px;
+}
+.mourning-detail-box strong {
+  display: block; font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 700; color: #FFFFFF; line-height: 1.55;
+}
+.mourning-actions {
+  display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+}
+@media (min-width: 768px) {
+  .mourning-banner-inner { padding: 48px 48px 40px; }
+  .mourning-verse { font-size: 23px; margin-top: 10px; }
+  .mourning-portrait-wrap { width: 136px; height: 136px; }
+  .mourning-headline { font-size: 32px; }
+  .mourning-sub { font-size: 16px; }
+  .mourning-details-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
 }
 
 /* Prominent Dignified Condolences Section (Always Visible & Respected) */
