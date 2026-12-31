@@ -19,7 +19,20 @@
         <span class="demo-preview-pill">للعرض فقط</span>
         <span>نسخة تجريبية للعرض فقط وطلب التعديلات — الأسماء والصور والبيانات الظاهرة افتراضية لأغراض المعاينة.</span>
       </div>
-      <button class="demo-feedback-btn" onclick="openContributeModal('feedback')">✎ طلب تعديل أو ملاحظة</button>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="device-switcher" aria-label="معاينة أحجام الشاشات">
+          <button id="dev-desktop" class="dev-btn active" onclick="setPreviewDevice('desktop')">💻 كمبيوتر</button>
+          <button id="dev-tablet" class="dev-btn" onclick="setPreviewDevice('tablet')">📲 آيباد</button>
+          <button id="dev-mobile" class="dev-btn" onclick="setPreviewDevice('mobile')">📱 جوال</button>
+        </div>
+        <button class="demo-feedback-btn" onclick="openContributeModal('feedback')">✎ طلب تعديل أو ملاحظة</button>
+      </div>
+    </div>
+  </div>
+  <div id="deviceStage" class="device-stage">
+    <div id="deviceStageLabel" class="device-stage-label">معاينة الجوال (390 × 812)</div>
+    <div id="deviceBezel" class="device-bezel mobile">
+      <iframe id="deviceIframe" title="معاينة الموقع على الجهاز"></iframe>
     </div>
   </div>
   <div id="routeProgress" class="route-progress"></div>

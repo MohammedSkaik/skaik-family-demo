@@ -911,3 +911,83 @@ body.mourning-mode .cm-role { color: #D4C39B; }
   transition: all 0.25s ease;
 }
 .demo-feedback-btn:hover { background: #B68E1A; color: #1C1917; }
+
+
+/* Live Device Viewport Switcher (Desktop reviewers only; hidden on real phones & inside iframe) */
+.device-switcher {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 178, 76, 0.45);
+  border-radius: 999px;
+  padding: 3px;
+}
+@media (min-width: 960px) {
+  .device-switcher { display: inline-flex; }
+}
+body.in-device-frame .demo-preview-bar { display: none !important; }
+.dev-btn {
+  background: transparent;
+  border: none;
+  color: #E8DCC0;
+  font-family: 'Cairo', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dev-btn:hover { color: #FFFFFF; background: rgba(255,255,255,0.1); }
+.dev-btn.active { background: #B68E1A; color: #1C1917; font-weight: 800; }
+
+/* Device Frame Stage Overlay (wraps live iframe at exact 390px or 820px media-query width) */
+.device-stage {
+  display: none;
+  min-height: calc(100vh - 46px);
+  background: radial-gradient(circle at 50% 20%, #26221C 0%, #141210 100%);
+  padding: 24px 16px 36px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+}
+.device-stage.open { display: flex; }
+.device-stage-label {
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #E8DCC0;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(212,178,76,0.35);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+.device-bezel {
+  background: #0F0E0D;
+  border: 6px solid #2D2924;
+  box-shadow: 0 0 0 1.5px #B68E1A, 0 32px 72px rgba(0, 0, 0, 0.65);
+  border-radius: 42px;
+  overflow: hidden;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), height 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.45s ease;
+}
+.device-bezel.mobile { width: 390px; height: 812px; border-radius: 44px; }
+.device-bezel.tablet { width: 820px; height: 1024px; max-width: 96vw; border-radius: 30px; }
+.device-bezel iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: #FFFFFF;
+}
+body.previewing-device > .site-header,
+body.previewing-device > .mourning-banner,
+body.previewing-device > .ticker-wrap,
+body.previewing-device > .main-wrap,
+body.previewing-device > .mobile-dock {
+  display: none !important;
+}

@@ -762,3 +762,44 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 });
+
+
+// =============================================================================
+// LIVE DEVICE PREVIEW SWITCHER (Mobile 390px / iPad 820px / Desktop 100%)
+// =============================================================================
+if (window.self !== window.top || new URLSearchParams(location.search).get('embed') === '1') {
+  document.body.classList.add('in-device-frame');
+}
+
+function setPreviewDevice(mode) {
+  const stage = document.getElementById('deviceStage');
+  const bezel = document.getElementById('deviceBezel');
+  const frame = document.getElementById('deviceIframe');
+  const lbl = document.getElementById('deviceStageLabel');
+  if (!stage || !bezel || !frame) return;
+
+  ['desktop', 'tablet', 'mobile'].forEach(k => {
+    document.getElementById('dev-' + k)?.classList.toggle('active', k === mode);
+  });
+
+  if (mode === 'desktop') {
+    document.body.classList.remove('previewing-device');
+    stage.classList.remove('open');
+    if (window.SkaikTree) setTimeout(() => SkaikTree.resizeCanvas(), 80);
+    return;
+  }
+
+  if (!frame.dataset.loaded) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('embed', '1');
+    frame.src = url.toString();
+    frame.dataset.loaded = '1';
+  }
+
+  document.body.classList.add('previewing-device');
+  stage.classList.add('open');
+  bezel.className = 'device-bezel ' + mode;
+  lbl.textContent = mode === 'mobile'
+    ? 'معاينة الجوال الحقيقية — 390 × 812 بكسل (تعمل القائمة السفلية والتمرير بالكامل)'
+    : 'معاينة الآيباد الحقيقية — 820 × 1024 بكسل';
+}
