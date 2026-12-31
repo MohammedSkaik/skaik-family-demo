@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>نسخة تجريبية للعرض فقط — الموقع الرسمي لعائلة سكيك</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="نسخة تجريبية للعرض فقط — الموقع الرسمي لعائلة سكيك" />
+  <meta property="og:description" content="نموذج تجريبي تفاعلي للعرض ومراجعة التصميم وطلب التعديلات قبل الإطلاق الرسمي." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="demo-preview-bar" role="status">
+    <div class="demo-preview-inner">
+      <div>
+        <span class="demo-preview-pill">للعرض فقط</span>
+        <span>نسخة تجريبية للعرض فقط وطلب التعديلات — الأسماء والصور والبيانات الظاهرة افتراضية لأغراض المعاينة.</span>
+      </div>
+      <button class="demo-feedback-btn" onclick="openContributeModal('feedback')">✎ طلب تعديل أو ملاحظة</button>
+    </div>
+  </div>
+  <div id="routeProgress" class="route-progress"></div>
+
+  <!-- ==================== STICKY FROSTED EDITORIAL HEADER ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-wrap" onclick="switchView('home')">
+        <img src="./assets/logo/skaik-logo.svg" alt="شعار عائلة سكيك" />
+        <div class="brand-tagline">
+          <strong>الموقع الرسمي لعائلة سكيك</strong>
+          <span>جذور راسخة، وتاريخ ممتد، ومستقبل يجمعنا</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="القائمة الرئيسية">
+        <button id="dnav-home" class="active" onclick="switchView('home')">الرئيسية</button>
+        <button id="dnav-council" onclick="switchView('council')">مجالس العائلة</button>
+        <button id="dnav-tree" class="tree-tab" onclick="switchView('tree')">شجرة الزيتون</button>
+        <button id="dnav-archive" onclick="switchView('archive')">المناسبات والأرشيف</button>
+        <button id="dnav-directory" onclick="switchView('directory')">دليل العائلة</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="mourningToggleBtn" class="mourning-toggle-btn" onclick="toggleMourningMode()" title="معاينة وضع الحداد الرسمي للموقع">
+          <span>◼</span> وضع الحداد
+        </button>
+        <button class="cmd-search-btn" onclick="openCommandSearch()" title="بحث شامل (⌘K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <span class="lbl">بحث شامل</span>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button class="btn-primary" onclick="openContributeModal('news')">+ ساهم معنا</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== OFFICIAL MOURNING BANNER (AUTO-SHOWN IN MOURNING MODE) ==================== -->
+  <div class="mourning-banner" aria-live="polite">
+    <div class="mourning-banner-inner">
+      <div style="display:flex; align-items:center; gap:16px; flex:1; min-width:260px;">
+        <img src="./assets/images/member-elder.jpg" alt="فقيد العائلة" class="cond-portrait" style="width:74px; height:74px;" />
+        <div>
+          <span class="mourning-ribbon-badge">◼ إعلان حداد رسمي • إنا لله وإنا إليه راجعون</span>
+          <h2 style="font-size:18px; font-weight:900; color:#F5F2EC; margin-bottom:4px;">تنعى عائلة سكيك ومجلسها فقيدها الكبير الحاج محمود سكيك (رحمه الله)</h2>
+          <p style="font-size:12.5px; color:#C5BEB2;">تُقبل التعازي للرجال في ديوان العائلة بعد صلاة العصر لمدة ثلاثة أيام — نسأل الله له الرحمة والمغفرة.</p>
+        </div>
+      </div>
+      <div class="cond-actions">
+        <button class="btn-gold" onclick="openLightbox('occ-5')">صفحة التعزية والترحم</button>
+        <button class="btn-outline" onclick="toggleMourningMode()">إنهاء المعاينة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE LIVE NEWS TICKER ==================== -->
+  <div class="ticker-wrap">
+    <div class="ticker-bar">
+      <span class="ticker-badge"><span class="pulse-dot"></span> جديد العائلة</span>
+      <div class="ticker-items">
+        <div class="ticker-track">
+          <button class="ticker-link" onclick="openLightbox('occ-1')">حفل زفاف المهندس عمر محمد سكيك بحضور وجهاء العائلة</button>
+          <span class="ticker-sep">◆</span>
+          <button class="ticker-link" onclick="openLightbox('occ-2')">تهنئة الدكتورة سارة خليل بنيل درجة الدكتوراه وتكريم أوائل 2026</button>
+          <span class="ticker-sep">◆</span>
+          <button class="ticker-link" onclick="openLightbox('occ-3')">الاجتماع الدوري لمجلس عائلة سكيك واعتماد خطة الأرشفة</button>
+          <span class="ticker-sep">◆</span>
+          <button class="ticker-link" onclick="openLightbox('occ-5')">تعزية بوفاة الحاج محمود سكيك — إنا لله وإنا إليه راجعون</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-wrap">
+    <!-- ======================================================================
+         VIEW 1: CURATED 2026 EDITORIAL HOMEPAGE (NO HERO — RICH SCROLLABLE!)
+         ====================================================================== -->
+    <section id="view-home" class="view-panel active">
+      <!-- ==================== PROMINENT DIGNIFIED CONDOLENCES SECTION ==================== -->
+      <div class="condolences-spotlight">
+        <div>
+          <div class="cond-head" style="margin-bottom:10px;">
+            <span class="cond-verse">◼ إنا لله وإنا إليه راجعون — التعازي والوفيات</span>
+            <span style="font-size:11px; color:#C9BFA9;">قسم بارز ومخصّص لوقار التعازي</span>
+          </div>
+          <div class="cond-body">
+            <img src="./assets/images/member-elder.jpg" alt="الحاج محمود سكيك" class="cond-portrait" />
+            <div>
+              <h3 style="font-size:16px; font-weight:800; color:#FFFFFF; margin-bottom:3px;">تعزية بوفاة فقيد العائلة الكبير الحاج محمود سكيك (رحمه الله)</h3>
+              <p style="font-size:12.5px; color:#CFC8BC;">أحد أعضاء المجلس التأسيسي الأوائل • تُقبل التعازي في ديوان العائلة • موثّق في موسوعة الراحلين.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cond-actions">
+          <button class="btn-gold" onclick="openLightbox('occ-5')">تفاصيل التعزية</button>
+          <button class="btn-outline" style="background:rgba(255,255,255,0.08); color:#F5F2EC; border-color:rgba(212,178,76,0.45);" onclick="toggleMourningMode()">◼ معاينة ثيم الحداد</button>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <!-- Main Feed Column (Right in RTL): Filterable Latest Occasions -->
+        <div>
+          <div class="sec-head">
+            <div>
+              <h2>أحدث الأحداث والمناسبات</h2>
+              <p>متابعة متجددة لأفراح العائلة وإنجازاتها وأخبار المجلس وأرشيف المناسبات</p>
+            </div>
+            <button class="sec-link" onclick="switchView('archive')">الأرشيف السنوي ←</button>
+          </div>
+
+          <div class="filter-strip" id="homeFilterStrip">
+            <button class="filter-pill active" onclick="setHomeFilter('all', this)">أحدث الأحداث</button>
+            <button class="filter-pill" onclick="setHomeFilter('weddings', this)">الأفراح والتهاني</button>
+            <button class="filter-pill" onclick="setHomeFilter('success', this)">النجاح والتفوق</button>
+            <button class="filter-pill" onclick="setHomeFilter('council', this)">مجلس العائلة</button>
+            <button class="filter-pill" onclick="setHomeFilter('gatherings', this)">زيارات ولقاءات</button>
+            <button class="filter-pill" onclick="setHomeFilter('condolences', this)">التعازي</button>
+          </div>
+
+          <div id="homeFeedList"></div>
+        </div>
+
+        <!-- Curated Side Rail (Left in RTL): Current Council PEOPLE + Compact Tree Entry -->
+        <aside>
+          <!-- ICONIC CURRENT COUNCIL PEOPLE (Real Portraits + Bio Modal — NOT News!) -->
+          <div class="home-council-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <span class="tag tag-emerald">المجلس الحالي • 2020 – 2026</span>
+              <span style="font-size:11px; color:var(--gold); font-family:'Cairo'; font-weight:800;">شخصيات المجلس</span>
+            </div>
+            <h3 style="font-size:17px; font-weight:900; margin-top:6px;">أعضاء مجلس عائلة سكيك</h3>
+            <p style="font-size:12px; color:var(--ink-2);">اضغط على أي شخصية لعرض النبذة الكاملة، أو استعرض كافة المجالس منذ 1984.</p>
+            <div id="homeCouncilPeople" class="home-council-people"></div>
+            <button class="btn-primary" style="width:100%;" onclick="switchView('council')">كافة أعضاء المجلس والمجالس السابقة ←</button>
+          </div>
+
+          <!-- Compact, Balanced Olive Tree Entry Card -->
+          <div class="doc-card" style="background:#FFFFFF; border:1px solid var(--gold-hairline);">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span class="tag tag-gold">شجرة النسب</span>
+              <span style="font-size:11px; color:var(--ink-muted);">+5,240 هوية</span>
+            </div>
+            <h4 style="font-size:15px;">شجرة عائلة سكيك (شجرة الزيتون)</h4>
+            <p style="font-size:12px; color:var(--ink-2);">استكشف الأجيال بالزووم السلس وابحث بالاسم أو احسب صلة القرابة.</p>
+            <button class="btn-outline" style="width:100%; margin-top:4px;" onclick="switchView('tree')">افتح شجرة الزيتون ←</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- ==================== INTERACTIVE COUNCIL TIMELINE (1984 -> 2026) ==================== -->
+      <section id="councilTimelineBand" class="section-band reveal">
+        <div class="sec-head">
+          <div>
+            <h2>مجالس العائلة عبر التاريخ</h2>
+            <p>اختر أي مرحلة تاريخية لاستعراض رؤساء المجلس وإنجازاته الموثّقة</p>
+          </div>
+          <button class="sec-link" onclick="openContributeModal('doc')">أرسل وثيقة لمجلس سابق +</button>
+        </div>
+
+        <div class="timeline-years" id="homeTimelineYears">
+          <button class="year-btn active" data-idx="0" onclick="renderCouncilTimeline(0)"><strong>2026</strong><span>المجلس الحالي</span></button>
+          <button class="year-btn" data-idx="1" onclick="renderCouncilTimeline(1)"><strong>2011</strong><span>اللجان المتخصصة</span></button>
+          <button class="year-btn" data-idx="2" onclick="renderCouncilTimeline(2)"><strong>1998</strong><span>التوسع والتكافل</span></button>
+          <button class="year-btn" data-idx="3" onclick="renderCouncilTimeline(3)"><strong>1984</strong><span>المجلس التأسيسي</span></button>
+        </div>
+
+        <div id="timelineStage" class="timeline-stage"></div>
+      </section>
+
+      <!-- ==================== NOTABLE FIGURES (OPENS BIO MODAL FIRST) ==================== -->
+      <section class="section-band reveal">
+        <div class="sec-head">
+          <div>
+            <h2>أعلام وشخصيات العائلة</h2>
+            <p>اضغط على أي شخصية لقراءة نبذتها وإنجازاتها في خدمة العائلة والمجتمع</p>
+          </div>
+          <button class="sec-link" onclick="switchView('directory')">دليل العائلة ←</button>
+        </div>
+        <div class="figures-grid">
+          <div class="fig-card" onclick="openCouncilMemberModal('cm-abdullah')">
+            <div class="fig-badge">ع</div>
+            <h4>الحاج عبد الله إبراهيم</h4>
+            <p>مؤسس مجلس العائلة الأول (1984)</p>
+          </div>
+          <div class="fig-card" onclick="openCouncilMemberModal('cm-khaled')">
+            <div class="fig-badge">خ</div>
+            <h4>د. خالد عبد الله</h4>
+            <p>رئيس مجلس العائلة الحالي</p>
+          </div>
+          <div class="fig-card" onclick="openCouncilMemberModal('cm-mazen')">
+            <div class="fig-badge">م</div>
+            <h4>أ.د. مازن خليل</h4>
+            <p>أستاذ القانون الدولي ونائب الرئيس</p>
+          </div>
+          <div class="fig-card" onclick="openCouncilMemberModal('cm-tariq')">
+            <div class="fig-badge">ط</div>
+            <h4>د. طارق سمير</h4>
+            <p>استشاري جراحة القلب — الرياض</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== INTERACTIVE 3-COMMITTEES SWITCHER ==================== -->
+      <section class="section-band reveal">
+        <div class="sec-head">
+          <div>
+            <h2>لجان العائلة ومبادراتها</h2>
+            <p>تصفّح أعمال اللجان وتقاريرها وتواصل معها مباشرة بضوابط خصوصية معتمدة</p>
+          </div>
+        </div>
+
+        <div class="committee-tabs">
+          <button class="comm-tab active" data-key="relief" onclick="renderCommittee('relief')">اللجنة الإغاثية</button>
+          <button class="comm-tab" data-key="cultural" onclick="renderCommittee('cultural')">اللجنة الثقافية</button>
+          <button class="comm-tab" data-key="media" onclick="renderCommittee('media')">اللجنة الإعلامية</button>
+        </div>
+
+        <div id="committeePanel" class="comm-panel"></div>
+      </section>
+
+      <!-- ==================== LIBRARY & HISTORICAL VERIFICATION BADGES ==================== -->
+      <section class="section-band reveal">
+        <div class="sec-head">
+          <div>
+            <h2>المكتبة وذاكرة العائلة (بدرجات التوثيق)</h2>
+            <p>نُميّز بدقة بين الوثائق المثبتة والروايات المنقولة وما لا يزال قيد التحقق</p>
+          </div>
+          <button class="sec-link" onclick="openContributeModal('doc')">ساهم بكتاب أو وثيقة +</button>
+        </div>
+        <div class="docs-grid">
+          <div class="doc-card">
+            <span class="tag tag-emerald">✓ موثّق بوثيقة رسمية</span>
+            <h4>سجل جذور عائلة سكيك والوثائق العثمانية</h4>
+            <p style="font-size:12.5px; color:var(--ink-2);">مجموعة سجلات ومخطوطات تاريخية محفوظة مع ذكر المصدر والتاريخ وموافقة أصحابها.</p>
+          </div>
+          <div class="doc-card">
+            <span class="tag tag-gold">مكتبة الكتب والمؤلفات</span>
+            <h4>دراسات في القانون الدولي — أ.د. مازن خليل</h4>
+            <p style="font-size:12.5px; color:var(--ink-2);">كتاب منشور بإذن المؤلف ضمن مكتبة أبناء العائلة الرقمية مع نبذة وتصنيف وسنة النشر.</p>
+          </div>
+          <div class="doc-card">
+            <span class="tag tag-amber">رواية تاريخية منقولة • قيد التحقق</span>
+            <h4>مراحل انتقال العائلة وانتشارها في المهجر</h4>
+            <p style="font-size:12.5px; color:var(--ink-2);">توثيق شفهي من كبار السن يجري تدقيقه ومطابقته مع السجلات التاريخية لضمان المصداقية.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer reveal">
+        <img src="./assets/logo/skaik-logo.svg" alt="شعار عائلة سكيك" />
+        <p><strong>الموقع الرسمي لعائلة سكيك — جذور راسخة، وتاريخ ممتد، ومستقبل يجمعنا.</strong><br/>منصة إلكترونية مؤسسية تحفظ الماضي وتوثّق الحاضر وتربط أبناء العائلة وفق معايير الدقة والخصوصية.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
+          <button class="btn-outline" onclick="openContributeModal('news')">أرسل خبراً أو مناسبة</button>
+          <button class="btn-outline" onclick="openContributeModal('tree')">طلب تحديث في الشجرة</button>
+          <button class="btn-outline" onclick="openContributeModal('relief')">التواصل السري مع اللجنة الإغاثية</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 1.5: DEDICATED FAMILY COUNCILS PAGE (ICONIC CURRENT + HISTORICAL)
+         ====================================================================== -->
+    <section id="view-council" class="view-panel">
+      <div class="sec-head">
+        <div>
+          <h2>مجلس عائلة سكيك عبر التاريخ</h2>
+          <p>المجلس الحالي وأعضاؤه مع نبذة عن كل شخصية، بالإضافة إلى أرشيف المجالس المتعاقبة منذ 1984</p>
+        </div>
+        <button class="btn-outline" onclick="openContributeModal('doc')">أرسل وثيقة لمجلس سابق +</button>
+      </div>
+
+      <!-- ICONIC CURRENT COUNCIL CENTERPIECE (PEOPLE-FIRST!) -->
+      <div class="current-council-hero">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:18px; padding-bottom:16px; border-bottom:1px solid var(--gold-hairline);">
+          <div>
+            <span class="tag tag-emerald">الأيقونة المؤسسية • دورة 2020 – 2026</span>
+            <h2 style="font-size:23px; font-weight:900; margin:8px 0 4px;">شخصيات وأعضاء المجلس الحالي لعائلة سكيك</h2>
+            <p style="font-size:13.5px; color:var(--ink-2);">اضغط على أي عضو من أعضاء المجلس لعرض <strong>السيرة الذاتية والنبذة الكاملة</strong> ومبادراته في خدمة العائلة.</p>
+          </div>
+          <span class="tag tag-gold">6 شخصيات معتمدة</span>
+        </div>
+        <div id="currentCouncilMembers" class="council-members-grid"></div>
+      </div>
+
+      <!-- HISTORICAL COUNCILS ARCHIVE OVER THE YEARS -->
+      <div class="section-band" style="margin-top:24px;">
+        <div class="sec-head">
+          <div>
+            <h2>المجالس السابقة على مدار السنوات</h2>
+            <p>توثيق مسيرة المجالس المتعاقبة وأسماء رؤسائها وأعضائها وإنجازات كل مرحلة</p>
+          </div>
+        </div>
+
+        <div class="timeline-years" id="pastCouncilYears">
+          <button class="year-btn active" data-idx="1" onclick="renderPastCouncil(1)"><strong>2011 – 2019</strong><span>مجلس اللجان المتخصصة</span></button>
+          <button class="year-btn" data-idx="2" onclick="renderPastCouncil(2)"><strong>1998 – 2010</strong><span>مجلس التوسع والتكافل</span></button>
+          <button class="year-btn" data-idx="3" onclick="renderPastCouncil(3)"><strong>1984 – 1997</strong><span>المجلس التأسيسي الأول</span></button>
+        </div>
+
+        <div id="pastCouncilStage" class="timeline-stage"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: PALESTINIAN OLIVE TREE + LIVE KINSHIP CALCULATOR
+         ====================================================================== -->
+    <section id="view-tree" class="view-panel">
+      <div class="tree-toolbar">
+        <div class="tree-search-wrap">
+          <div class="tree-search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B68E1A" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="treeSearch" type="text" placeholder="ابحث بالاسم للطيران والزووم (مثلاً: خالد، سارة، عمر، عبد الله)..." oninput="handleTreeSearchInput(this.value)" onfocus="handleTreeSearchInput(this.value)" />
+          </div>
+          <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <!-- Live Kinship Calculator -->
+        <div class="kinship-bar">
+          <span style="font-family:'Cairo'; font-size:12px; font-weight:800; color:var(--emerald);">صلة القرابة:</span>
+          <select id="kinA" aria-label="الشخص الأول"></select>
+          <span style="font-size:12px; color:var(--gold); font-weight:800;">↔</span>
+          <select id="kinB" aria-label="الشخص الثاني"></select>
+          <button class="btn-primary" style="padding:7px 14px;" onclick="runKinship()">احسب وأضئ المسار</button>
+          <div id="kinshipResult" class="kinship-result"></div>
+        </div>
+      </div>
+
+      <div class="tree-shell">
+        <div class="tree-viewport">
+          <div class="tree-hud-top">
+            <span class="hud-pill" id="branchBreadcrumb">شجرة الزيتون الكاملة (60 FPS)</span>
+            <button class="hud-pill hud-reset" onclick="SkaikTree.resetZoom()">↺ العودة للأصل</button>
+          </div>
+          <canvas id="treeCanvas"></canvas>
+          <div class="tree-hud-zoom">
+            <button class="zoom-btn" onclick="SkaikTree.stepZoom(-0.22)" title="تصغير">−</button>
+            <button class="zoom-btn" onclick="SkaikTree.stepZoom(0.22)" title="تكبير">+</button>
+          </div>
+        </div>
+
+        <aside class="inspector-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="tag tag-emerald" id="inspGen">الجيل 1 • الأصل الأول</span>
+            <span style="font-size:11px; color:var(--ink-muted);" id="inspParent">الأصل الأول</span>
+          </div>
+          <div class="insp-name" id="inspName">الأصل الأول</div>
+          <p class="insp-sub" id="inspBio">اضغط على أي ورقة زيتون في الشجرة ليظهر أبناؤه المباشرون بوضوح تام، أو استخدم حاسبة القرابة بالأعلى لإضاءة المسار بين شخصين.</p>
+          <div>
+            <div style="font-family:'Cairo'; font-size:12px; font-weight:700; color:var(--emerald); margin-bottom:6px;" id="inspChildrenTitle">الأبناء المباشرون</div>
+            <div class="children-list" id="inspChildren"></div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button class="btn-gold" style="flex:1;" onclick="SkaikTree.resetZoom()">↺ الشجرة الكاملة</button>
+            <button class="btn-outline" style="flex:1;" onclick="openContributeModal('tree')">طلب إضافة / تعديل</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: FULL OCCASIONS & YEAR-BY-YEAR ARCHIVE
+         ====================================================================== -->
+    <section id="view-archive" class="view-panel">
+      <div class="sec-head">
+        <div>
+          <h2>المناسبات وأخبار العائلة — الأرشيف السنوي</h2>
+          <p>تبقى جميع المناسبات محفوظة ومؤرشفة حسب السنة ونوع المناسبة دون حذف أي خبر قديم</p>
+        </div>
+        <button class="btn-gold" onclick="openContributeModal('news')">+ أرسل خبراً أو مناسبة</button>
+      </div>
+
+      <div class="filter-strip" id="archiveYearStrip">
+        <button class="filter-pill active" onclick="setArchiveYear('all', this)">كل السنوات</button>
+        <button class="filter-pill" onclick="setArchiveYear('2026', this)">2026</button>
+        <button class="filter-pill" onclick="setArchiveYear('2025', this)">2025</button>
+      </div>
+
+      <div class="filter-strip" id="archiveCatStrip">
+        <button class="filter-pill active" onclick="setArchiveCategory('all', this)">كل التصنيفات</button>
+        <button class="filter-pill" onclick="setArchiveCategory('weddings', this)">الأفراح والأعراس</button>
+        <button class="filter-pill" onclick="setArchiveCategory('success', this)">النجاح والتفوق</button>
+        <button class="filter-pill" onclick="setArchiveCategory('council', this)">مجلس العائلة</button>
+        <button class="filter-pill" onclick="setArchiveCategory('gatherings', this)">الزيارات واللقاءات</button>
+        <button class="filter-pill" onclick="setArchiveCategory('condolences', this)">التعازي والوفيات</button>
+      </div>
+
+      <div id="archiveList"></div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: PRIVACY-FIRST FAMILY DIRECTORY
+         ====================================================================== -->
+    <section id="view-directory" class="view-panel">
+      <div class="sec-head">
+        <div>
+          <h2>دليل عائلة سكيك</h2>
+          <p>ابحث حسب الاسم أو التخصص أو مكان الإقامة العام مع انتقال مباشر لموقع الفرد في الشجرة</p>
+        </div>
+        <button class="btn-gold" onclick="openContributeModal('directory')">+ أضف أو عدّل ملفك</button>
+      </div>
+
+      <div class="privacy-banner">
+        <span>ضمان الخصوصية: لا يُنشر أي ملف شخصي أو وسيلة تواصل إلا بعد موافقة صريحة من صاحب البيانات، مع حق التعديل أو الإخفاء في أي وقت.</span>
+        <span class="tag tag-emerald">معتمد ومراقب</span>
+      </div>
+
+      <div class="directory-controls">
+        <input id="dirSearch" class="dir-input" type="text" placeholder="ابحث بالاسم أو التخصص أو المدينة..." oninput="renderDirectory()" />
+        <select id="dirSpecialty" class="dir-input" onchange="renderDirectory()">
+          <option value="all">كل التخصصات</option>
+          <option value="طب وجراحة">طب وجراحة</option>
+          <option value="هندسة">هندسة</option>
+          <option value="أكاديميون">أكاديميون</option>
+          <option value="إدارة ومجالس">إدارة ومجالس</option>
+        </select>
+        <select id="dirCity" class="dir-input" onchange="renderDirectory()">
+          <option value="all">كل أماكن الإقامة</option>
+          <option value="فلسطين">فلسطين</option>
+          <option value="الرياض">الرياض</option>
+          <option value="عمّان">عمّان</option>
+          <option value="القاهرة">القاهرة</option>
+        </select>
+      </div>
+
+      <div id="directoryGrid" class="dir-grid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== MOBILE FLOATING GLASS BOTTOM DOCK ==================== -->
+  <nav class="mobile-dock" aria-label="التنقل السفلي">
+    <button id="mnav-home" class="dock-btn active" onclick="switchView('home')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button id="mnav-council" class="dock-btn" onclick="switchView('council')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+      <span>المجلس</span>
+    </button>
+    <button id="mnav-tree" class="dock-btn" onclick="switchView('tree')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22v-9m0 0c-3 0-6-2.5-6-6a6 6 0 0 1 12 0c0 3.5-3 6-6 6z"/></svg>
+      <span>الشجرة</span>
+    </button>
+    <button id="mnav-archive" class="dock-btn" onclick="switchView('archive')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>المناسبات</span>
+    </button>
+    <button id="mnav-directory" class="dock-btn" onclick="switchView('directory')">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+      <span>الدليل</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL 1: PHOTO ALBUM LIGHTBOX ==================== -->
+  <div id="lightboxModal" class="modal-backdrop" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="tag tag-gold" id="lbDate">أفراح العائلة</span>
+          <h3 id="lbTitle" style="font-size:17px; font-weight:800; margin-top:6px;">عنوان المناسبة</h3>
+        </div>
+        <button class="close-btn" onclick="closeAllModals()">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lbImg" src="" alt="صورة المناسبة" />
+        <button class="lb-nav lb-prev" onclick="stepLightbox(-1)">‹</button>
+        <button class="lb-nav lb-next" onclick="stepLightbox(1)">›</button>
+        <span class="lb-counter" id="lbCounter">1 / 3</span>
+      </div>
+      <p id="lbCaption" style="font-family:'Cairo'; font-size:12.5px; font-weight:700; color:var(--ink); margin-bottom:6px;"></p>
+      <p id="lbExcerpt" style="font-size:13px; color:var(--ink-2); margin-bottom:14px;"></p>
+      <div style="margin-bottom:14px;">
+        <div style="font-family:'Cairo'; font-size:11.5px; font-weight:800; color:var(--ink-2); margin-bottom:6px;">أبرز الحضور والمشاركين:</div>
+        <div id="lbTags" class="chips-group"></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="lbWaBtn" class="btn-primary" style="flex:1;">معاينة بطاقة الواتساب الرسمية ↗</button>
+        <button class="btn-outline" onclick="closeAllModals()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: OFFICIAL WHATSAPP SHARE CARD ==================== -->
+  <div id="waModal" class="modal-backdrop" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 style="font-size:17px; font-weight:800;">بطاقة المشاركة الرسمية للواتساب</h3>
+        <button class="close-btn" onclick="closeAllModals()">✕</button>
+      </div>
+      <div class="wa-card-preview">
+        <div class="wa-card-top">
+          <img src="./assets/logo/skaik-logo.svg" alt="شعار سكيك" />
+          <span class="tag tag-gold" id="waBadge">أفراح العائلة</span>
+        </div>
+        <div class="wa-card-body">
+          <img id="waImg" src="" alt="صورة البطاقة" />
+          <div>
+            <h4 id="waTitle" style="font-size:15px; font-weight:800; line-height:1.45;"></h4>
+            <p id="waDate" style="font-size:12px; color:var(--ink-muted); margin-top:4px;"></p>
+          </div>
+        </div>
+        <div class="wa-card-foot">
+          <span>الموقع الرسمي لعائلة سكيك</span>
+          <span>skaik-family.org</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-primary" style="flex:1;" onclick="copyWhatsAppShare()">نسخ الرابط ومشاركة البطاقة ✓</button>
+        <button class="btn-outline" onclick="closeAllModals()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: UNIVERSAL COMMAND SEARCH (⌘K) ==================== -->
+  <div id="cmdModal" class="modal-backdrop" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 style="font-size:16px; font-weight:800;">البحث الشامل في موقع عائلة سكيك</h3>
+        <button class="close-btn" onclick="closeAllModals()">✕</button>
+      </div>
+      <input id="cmdInput" class="dir-input" type="text" placeholder="ابحث عن شخص في الشجرة، مناسبة، أو مجلس..." oninput="renderCommandResults(this.value)" />
+      <div id="cmdResults" style="margin-top:10px; max-height:340px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: CONTRIBUTE / APPROVAL WORKFLOW DRAWER ==================== -->
+  <div id="contribModal" class="modal-backdrop" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 style="font-size:17px; font-weight:800;">ساهم معنا — إرسال طلب أو مادة</h3>
+        <button class="close-btn" onclick="closeAllModals()">✕</button>
+      </div>
+      <div class="workflow-steps">
+        <div class="wf-step active">1. إرسال الطلب</div>
+        <div class="wf-step">2. مراجعة المشرف</div>
+        <div class="wf-step">3. اعتماد النشر</div>
+        <div class="wf-step">4. نشر وأرشفة</div>
+      </div>
+      <form onsubmit="submitContribution(event)">
+        <div class="form-group">
+          <label for="contribType">نوع الطلب</label>
+          <select id="contribType" class="form-control" onchange="updateContribHint()">
+            <option value="feedback">طلب تعديل أو ملاحظة على النسخة التجريبية</option>
+            <option value="news">إرسال خبر أو مناسبة مصوّرة</option>
+            <option value="tree">طلب إضافة مولود أو تعديل في شجرة الزيتون</option>
+            <option value="directory">طلب إضافة أو تحديث ملف في دليل العائلة</option>
+            <option value="doc">إرسال وثيقة أو صورة تاريخية للذاكرة</option>
+            <option value="relief">طلب مساعدة سري للجنة الإغاثية</option>
+          </select>
+        </div>
+        <div id="contribPrivacyHint" class="privacy-banner" style="margin-bottom:12px; padding:9px 12px; font-size:11.5px;"></div>
+        <div class="form-group">
+          <label for="contribName">اسم مقدم الطلب (الثلاثي)</label>
+          <input id="contribName" class="form-control" type="text" placeholder="مثال: محمد عبد الله سكيك" required />
+        </div>
+        <div class="form-group">
+          <label for="contribTitle">عنوان المادة أو تفاصيل الطلب</label>
+          <textarea id="contribTitle" class="form-control" rows="3" placeholder="اكتب التفاصيل هنا..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">إرسال للمراجعة والاعتماد ←</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: COUNCIL MEMBER FULL BIOGRAPHY WITH PORTRAIT ==================== -->
+  <div id="councilMemberModal" class="modal-backdrop" onclick="if(event.target===this) closeAllModals()">
+    <div class="modal-card">
+      <div class="modal-top" style="margin-bottom:10px;">
+        <span class="tag tag-emerald" id="cmModalComm">رئاسة المجلس</span>
+        <button class="close-btn" onclick="closeAllModals()">✕</button>
+      </div>
+      <div class="cm-modal-head">
+        <img id="cmModalPhoto" class="cm-modal-photo" src="" alt="صورة عضو المجلس" />
+        <div>
+          <h3 id="cmModalName" style="font-size:20px; font-weight:900; line-height:1.3;">اسم العضو</h3>
+          <div id="cmModalRole" style="font-family:'Cairo'; font-size:13px; font-weight:700; color:var(--gold); margin-top:3px;">المنصب</div>
+        </div>
+      </div>
+      <div style="font-family:'Cairo'; font-size:12px; font-weight:800; color:var(--ink); margin-bottom:4px;">النبذة التعريفية والسيرة:</div>
+      <p id="cmModalBio" style="font-size:13.5px; color:var(--ink-2); line-height:1.8; margin-bottom:16px;"></p>
+      <div style="margin-bottom:18px;">
+        <div style="font-family:'Cairo'; font-size:12px; font-weight:800; color:var(--ink); margin-bottom:8px;">أبرز المبادرات والإسهامات في المجلس:</div>
+        <div id="cmModalInit" class="tl-achievements" style="margin-top:0;"></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-primary" style="flex:1;" onclick="closeAllModals()">إغلاق</button>
+        <button id="cmModalTreeBtn" class="btn-outline">عرض في الشجرة</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./olive-tree.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
